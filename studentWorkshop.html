@@ -1,0 +1,214 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+/* =======================
+   SEARCH BAR
+======================= */
+.search-bar input {
+    border-radius: 30px;
+    padding: 10px 18px;
+}
+.search-bar button {
+    border-radius: 30px;
+    padding: 10px 26px;
+}
+
+/* =======================
+   JOB CARD
+======================= */
+.job-listing-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+.job-listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.1);
+}
+
+/* =======================
+   COMPANY AREA
+======================= */
+.company-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.company-area .logo img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+/* =======================
+   TEXT STYLES
+======================= */
+.job-discription h5 a {
+    color: #212529;
+    font-weight: 600;
+    text-decoration: none;
+}
+.job-discription h5 a:hover {
+    color: #0d6efd;
+}
+.job-discription p {
+    font-size: 14px;
+}
+
+/* =======================
+   TAGS
+======================= */
+.job-type span {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.light-green { background: #e7f9f1; color: #0f5132; }
+.light-purple { background: #f3e8ff; color: #5a189a; }
+.light-blue { background: #e7f1ff; color: #084298; }
+
+/* =======================
+   APPLY BUTTON
+======================= */
+.apply-btn a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #000000;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.apply-btn a:hover {
+    background: #084298;
+}
+
+/* =======================
+   CLOSED STATUS
+======================= */
+.closed-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 30px;
+    border: 1px dashed #999;
+    color: #666;
+    background: #f8f9fa;
+    cursor: not-allowed;
+}
+
+/* =======================
+   BOOKMARK
+======================= */
+.bookmark i {
+    font-size: 18px;
+    color: #bbb;
+    cursor: pointer;
+}
+.bookmark i:hover {
+    color: #0d6efd;
+}
+</style>
+
+<div class="job-listing-area pt-120 mb-120">
+    <div class="container">
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar text-center mb-5">
+            <form method="GET" action="" class="d-flex justify-content-center">
+                <input type="text" name="search"
+                       class="form-control me-2 w-50"
+                       placeholder="Search internships or workshops..."
+                       value="{{ query }}">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <!-- JOB LIST -->
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                {% for i in data %}
+                <div class="job-listing-card mb-4">
+
+                    <!-- TOP -->
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="w-100">
+
+                            <div class="company-area mb-3">
+                                <div class="logo">
+                                    <img src="static/media/{{ i.image }}" alt="Company Logo">
+                                </div>
+                                <div>
+                                    <p class="mb-0 fw-semibold">
+                                        <a href="#" class="text-dark text-decoration-none">
+                                            {{ i.organizer.name }}
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="job-discription">
+                                <h5 class="mb-2">
+                                    <a href="#">{{ i.title }}</a>
+                                </h5>
+                                <p class="text-muted mb-0">
+                                    <strong>Deadline:</strong> {{ i.deadline }}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="bookmark">
+                            <i class="bi bi-bookmark-fill"></i>
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div class="job-type">
+                            <span class="light-green">Workshop</span>
+                            <span class="light-purple">On-site</span>
+                            <span class="light-blue">Remote</span>
+                        </div>
+
+                        <div class="apply-btn">
+                            {% if i.deadline >= today %}
+                                <a href="studWorkDetails?job_id={{ i.id }}">
+                                    <img src="/static/assets/images/icon/apply-ellipse.svg" alt="">
+                                    Apply Now
+                                </a>
+                            {% else %}
+                                <div class="closed-status">
+                                    <i class="bi bi-lock-fill"></i>
+                                    Applications Closed
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+                {% empty %}
+                <p class="text-center text-muted">No internships or workshops found.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

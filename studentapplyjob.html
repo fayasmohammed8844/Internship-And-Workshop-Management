@@ -1,0 +1,74 @@
+{% extends "studentHome.html" %}
+{% block content %} 
+
+
+<style>
+    /* Chrome, Edge, Safari */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+</style>
+
+
+<br><br><br>
+<div class="container mt-5">
+    <div class="row">
+        <!-- Left Side: Jobseeker Profile -->
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h4 class="text-center">Your Profile</h4>
+                <div class="text-center">
+                    <!-- {% if jobseeker.image %}
+                        <img src="{{ jobseeker.image.url}}" alt="Profile Image" class="img-fluid rounded-circle" width="100">
+                    {% else %}
+                        <img src="/static/default-profile.png" alt="Default Image" class="img-fluid rounded-circle" width="100">
+                    {% endif %} -->
+                </div>
+                <p><strong>Name:</strong> {{ jobseeker.name }} {{ jobseeker.lastName }}</p>
+                <p><strong>Email:</strong> {{ jobseeker.email }}</p>
+                <p><strong>Mobile:</strong> {{ jobseeker.phone }}</p>
+                <p><strong>Department:</strong> {{ jobseeker.dept }}</p>
+                <p><strong>Year:</strong> {{ jobseeker.year }}</p>
+                <p><strong>Register No:</strong> {{ jobseeker.reg_no }}</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Job Application Form -->
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h3 class="text-blod text-center">Apply for {{ job.jobTitle }}</h3>
+                <br>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <br>
+                    <!-- Resume Upload -->
+                    <label for="resume">Upload Resume*</label>
+                    <input type="file" id="resume" name="resume" required class="form-control mb-2">
+<br>
+                    <!-- Expected Salary -->
+                    <!-- <label for="expected_salary">Expected Salary*</label>
+                    <input type="number" min="1" id="expected_salary" name="expected_salary"
+                        placeholder="Enter expected salary" required class="form-control mb-2 w-100"> -->
+
+    
+                    <label for="cover_letter">Cover Letter</label>
+                    <textarea id="cover_letter" name="cover_letter" placeholder="Write your cover letter..." class="form-control mb-2" required></textarea>
+                    <br><br>
+                 
+
+                    <button type="submit" class="btn btn-primary">Apply Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br><br><br><br>
+{% endblock %}

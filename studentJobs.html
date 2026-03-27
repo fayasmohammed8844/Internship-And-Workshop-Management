@@ -1,0 +1,112 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+.closed-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 20px;
+    border: 1px dashed #aaa;
+    color: #555;
+    background: transparent;
+    cursor: default;
+}
+
+.closed-status i {
+    font-size: 14px;
+}
+
+
+</style>
+
+<div class="job-listing-area pt-120 mb-120">
+    <div class="container">
+        <div class="row g-lg-4 gy-5">
+            <!-- Search Form -->
+<div class="search-bar text-center mb-4">
+    <form method="GET" action="" class="d-flex justify-content-center">
+        <input type="text" name="search" class="form-control me-2 w-50" placeholder="Search for internships..." value="{{ query }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+           <center>
+
+            
+ 
+            <div class="col-lg-8 order-lg-2 order-1">
+                <div class="job-listing-wrrap">
+                   
+                    <div class="row ">
+                        <div class="col-lg-14 mb-40">
+                            {% for i in data %}
+                            <div class="job-listing-card">
+                                <div class="job-top">
+                                    <div class="job-list-content">
+                                        
+                                        <div class="company-area">
+                                            <div class="logo">
+                                                <img src="static/media/{{i.image}}" alt="">
+                                            </div>
+                                            <div class="company-details">
+                                                <div class="name-location">
+                                                    <h5><a href="">{{i.jobTitle}}</a></h5>
+                                                    <p><a href="">{{i.company.name}}</a></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="job-discription">
+                                            <ul>
+                                                <li>
+                                                    <p><span class="title">Salary:</span> {{i.salary}} / <span class="time">Per Month</span></p>                                                
+                                                </li>
+                                                <li>
+                                                    <p><span class="title">Deadline:</span> {{i.deadline}}</p>                                                
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="bookmark">
+                                        <i class="bi bi-bookmark-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="job-type-apply">
+                                    <div class="job-type">
+                                        <span class="light-green">Intenship</span>
+                                        <span class="light-purple">Part Time</span>
+                                        <span class="light-blue">Remote</span>
+                                    </div>
+                                    <div class="apply-btn">
+                                        {% if i.deadline >= today %}
+                                            <a href="studJobDetails?job_id={{ i.id }}">
+                                                <span>
+                                                    <img src="/static/assets/images/icon/apply-ellipse.svg" alt="">
+                                                </span>
+                                                Apply Now
+                                            </a>
+                                        {% else %}
+                                            <div class="closed-status">
+                                                <i class="bi bi-lock-fill"></i>
+                                                Applications Closed
+                                            </div>
+                                        {% endif %}
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %} 
+                    </div>
+                </div>
+            </div>
+           </center>
+        </div>
+    </div>
+</div>
+{% endblock %}

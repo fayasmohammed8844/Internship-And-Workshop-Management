@@ -1,0 +1,158 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+    /* Fix long text overflow */
+    .job-details-content p,
+    .job-details-content li {
+        white-space: normal;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+    }
+
+    .job-text {
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    .job-text span {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .apply-btn {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    /* 🔥 BIG, CENTERED IMAGE */
+    .workshop-image-wrapper {
+    width: 100%;
+    margin-bottom: 30px;
+    background: #fff;          /* keeps logo clean */
+    text-align: center;
+}
+
+.workshop-image-wrapper img {
+    width: 100%;
+    height: 500px;             /* big height for clarity */
+    object-fit: contain;       /* 🔥 SHOW FULL IMAGE */
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+}
+
+</style>
+
+<div class="job-details-pages pt-120 mb-120">
+    <div class="container">
+        <div class="row g-lg-4 gy-5">
+
+            <div class="col-lg-8 mx-auto">
+                <div class="job-details-content">
+
+                    <!-- ✅ BIG IMAGE ON TOP -->
+                    <div class="workshop-image-wrapper">
+                        <a href="/static/media/{{ job.image }}" target="_blank">
+                            <img src="/static/media/{{ job.image }}" alt="Workshop Image">
+                        </a>
+                    </div>
+
+                    <!-- HEADER -->
+                    <div class="job-list-content">
+                        <div class="company-area">
+                            <div class="company-details">
+                                <div class="name-location">
+                                    <h5>{{ job.title }}</h5>
+                                    <p>{{ job.organizer.name }}</p>
+                                    <p>{{ job.category }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- META INFO -->
+                        <div class="job-discription">
+                            <ul class="one">
+                                <li>
+                                    <img src="/static/assets/images/icon/map-2.svg" alt="">
+                                    <p><span class="title">Location:</span> {{ job.location }}</p>
+                                </li>
+                                <li>
+                                    <img src="/static/assets/images/icon/category-2.svg" alt="">
+                                    <p><span class="title">Category:</span> {{ job.category }}</p>
+                                </li>
+                            </ul>
+
+                            <ul>
+                                <li>
+                                    <img src="/static/assets/images/icon/company-2.svg" alt="">
+                                    <p><span class="title">Organizer:</span> {{ job.organizer.name }}</p>
+                                </li>
+                                <li>
+                                    <img src="/static/assets/images/icon/salary-2.svg" alt="">
+                                    <p><span class="title">Fee:</span> ₹{{ job.fee }}</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <p class="job-text">
+                        <span>Description:</span>
+                        {{ job.description }}
+                    </p>
+
+                    <!-- ELIGIBILITY -->
+                    <h6 class="mt-4">Eligibility:</h6>
+                    <ul>
+                        <li>{{ job.eligibility }}</li>
+                    </ul>
+
+                    <!-- SEATS -->
+                    <h6 class="mt-3">Total Seats:</h6>
+                    <ul>
+                        <li>{{ job.seats }}</li>
+                    </ul>
+
+                    <!-- DEADLINE -->
+                    <h6 class="mt-3">Registration Deadline:</h6>
+                    <ul>
+                        <li>{{ job.deadline }}</li>
+                    </ul>
+
+                    <!-- STATUS -->
+                    <h6 class="mt-3">Status:</h6>
+                    <ul>
+                        <li>
+                            {% if job.is_active %}
+                                Open for Registration
+                            {% else %}
+                                Closed
+                            {% endif %}
+                        </li>
+                    </ul>
+
+                    <!-- CREATED DATE -->
+                    <h6 class="mt-3">Posted On:</h6>
+                    <ul>
+                        <li>{{ job.created_at|date:"d M Y" }}</li>
+                    </ul>
+
+                    <!-- APPLY BUTTON -->
+                    <div class="apply-btn">
+                        <a href="/studentWorkshopPay?id={{ job.id }}" class="btn btn-primary btn-lg">
+                            Apply Now
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,610 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from demo-egenslab.b-cdn.net/html/jobes/preview/index4.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Feb 2025 04:34:09 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERNSHIP & WORKSHOP MANAGEMENT </title>
+
+    <link rel="icon" href="{% static 'assets/images/sm-logo.svg' %}" type="image/gif" sizes="20x20">
+
+
+    <!-- css file link -->
+    <link rel="stylesheet" href="{% static 'assets/css/all.css' %}">
+    
+    <!-- bootstrap 5 -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+
+    <!-- box-icon -->
+    <link rel="stylesheet" href="{% static 'assets/css/boxicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/summernote.min.css' %}">
+
+    <!-- bootstrap icon -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap-icons.css' %}">
+    
+    <!-- jquery ui -->
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-ui.css' %}">
+    
+    <!-- swiper-slide -->
+    <link rel="stylesheet" href="{% static 'assets/css/swiper-bundle.css' %}">
+
+    <!-- Slickr-slide -->
+    <link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+    
+    <!-- nice-select -->
+        <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/select2.min.css' %}">
+
+    
+    <!-- animate css -->
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/jquery.fancybox.min.css' %}">
+
+
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'assets/css/datepicker.min.css' %}">
+    
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'assets/css/jquery-ui.css' %}">
+
+    <!-- style css -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+</head>
+
+<body class="bg-wight">
+
+
+
+    <!-- ========== header============= -->
+    <header class="header-area style-5">
+        <div class="menu-area">
+            <div class="header-logo">
+                <h1>FUTURESTA</h1>
+                <!-- <a href=""><img alt="image" class="img-fluid" src="{% static 'assets/images/Untitled-1 (1).png' %}"></a> -->
+            </div>
+            <div class="main-menu">
+                <div class="mobile-logo-area d-lg-none d-flex justify-content-between align-items-center">
+                    <div class="mobile-logo-wrap">
+                        <a href=""><img alt="image" src="{% static 'assets/images/header1-logo.svg' %}"></a>
+                    </div>
+                    <div class="menu-close-btn">
+                        <i class="bi bi-x-lg"></i>
+                    </div>
+                </div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a href="/" class="drop-down">Home</a>
+                    </li>
+                    
+           
+                    <li class="menu-item-has-children">
+                        <a href="">Register</a>
+                        <ul class="sub-menu">
+                            <li><a href="/studentRegister">Student Registeration</a></li>
+                            <li><a href="/companyRegister">Organization Registeration</a></li>
+                           
+                        </ul>
+                    </li>
+                
+             
+                </ul>
+                <div class="for-mobile-menu d-lg-none d-block">
+                   
+                   
+                    <div class="social-area">
+                        <ul>
+                            <li><a href="https://www.facebook.com/"><i class="bx bxl-facebook"></i></a></li>
+                            <li><a href="https://twitter.com/"><i class='bx bxl-twitter'></i></a></li>
+                            <li><a href="https://www.linkedin.com/"><i class='bx bxl-linkedin'></i></a></li>
+                            <li><a href="https://www.instagram.com/"><i class='bx bxl-instagram' ></i></a></li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="nav-right d-flex jsutify-content-end align-items-center">
+                <ul>
+                   
+                    <li class="d-md-flex d-none">
+                        <div class="sign-in-btn">
+                            <a class="primry-btn-2 lg-btn" href="{% url 'login' %}">
+                                <svg width="15" height="15" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                </svg>
+                                LogIn</a>
+                        </div>
+                    </li>
+                   
+                    
+                    
+                    
+                </ul>
+                <div class="sidebar-button mobile-menu-btn ">
+                    <i class="bi bi-list"></i>
+                </div>
+            </div>
+        </div>
+        </header>
+    <!-- ========== header end============= -->
+
+
+
+
+
+{% block content %}
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ========== Home Two Banner Start============= -->
+    <div class="hero4">
+        <div class="scroll-down-btn">
+            <a href="">Scroll Down</a>
+        </div>
+        <div class="hero-wapper">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-7 col-lg-12 d-flex align-items-center">
+                        <div class="hero-content">
+                            <h1>Launch Your Career with <span>Internships & Workshops</span></h1>
+                            <p> <span>1500+</span> learners discover internships every day,
+                                <span>200+</span> workshops & professional training events organized monthly!
+                            </p>
+                            <div class="job-search-area">
+                                {% comment %} <form>
+                                    <div class="form-inner job-title">
+                                        <input type="text" placeholder="Job Title">
+                                    </div>
+                                    <div class="form-inner category">
+                                        <select class="select1">
+                                            <option value="">Category</option>
+                                            <option value="">UI/UX </option>
+                                            <option value="">Closed</option>
+                                            <option value="">Closed</option>
+                                            <option value="">Closed</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-inner">
+                                        <button type="submit" class="primry-btn-2 "><img
+                                                src="{% static 'assets/images/icon/search-icon.svg' %}" alt=""> 24 Jobs</button>
+                                    </div>
+                                </form> {% endcomment %}
+                            </div>
+                            {% comment %} <div class="suggest-tag">
+                                <h6><i class="bi bi-bookmark-fill"></i>Suggested Tag:</h6>
+                                <ul>
+                                    <li><a href="">Engineering,</a></li>
+                                    <li><a href="">Marketing,</a></li>
+                                    <li><a href="">UI/UX Design,</a></li>
+                                    <li><a href="">Data Analyst,</a></li>
+                                    <li><a href="">Programming</a></li>
+                                </ul>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-6 d-flex jsutify-content-end">
+                        <div class="hero-img-wrap">
+                            <div class="banner-vector">
+                                <img class="star-banner-4" src="{% static 'assets/images/icon/star-banner-4.svg' %}" alt="">
+                                <img class="banner4-vec-1" src="{% static 'assets/images/icon/banner4-vec-2.svg' %}" alt="">
+                            </div>
+                            <div class="banner-right">
+                                <img class="banner4-vec-2" src="{% static 'assets/images/icon/banner4-vec-1.svg' %}" alt="">
+                                <div class="hero-img">
+                                    <img class="img-fluid" src="{% static 'assets/images/bg/h4-banner-img.png' %}" alt="">
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ========== Home Two Banner End============= -->
+    
+   
+    <!-- ========== Home2 Top Recruiters area Start============= -->
+    {% comment %} <div class="home4-top-recruitersa-area mb-120">
+        <div class="container">
+            <div class="row mb-60">
+                <div class="col-12 d-flex flex-wrap align-items-end justify-content-md-center gap-3">
+                    <div class="section-title1 text-center">
+                        <h2>Our Top <span>Recruiters</span></h2>
+                        <p>To choose your trending job dream &amp; to make future bright.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 justify-content-center mb-60">
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-02.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">Norland Company</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 35 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> New-York, USA</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-03.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">XYZ.UI Company</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 25 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> Dhaka, Bangladesh</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-04.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">Bistro-Tech Ltd</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 47 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> Chicago, Australia</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-05.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">Tech-Man Hub</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 83 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> Sylhet, Bangladesh</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-06.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">Gangster.Hide</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 52 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> West London, UK</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-07.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">Evalley.XYZ</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 29 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> Sylhet, Bangladesh</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-08.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">UI.UX Group Ltd</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 18 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> Dhaka, Bangladesh</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-sm-6">
+                    <div class="recruters-card">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="assets/images/bg/company-logo/company-09.png" alt="">
+                            </div>
+                            <div class="name-location">
+                                <h5><a href="company-listing1.html" tabindex="-1">MarkoLand Company</a></h5>
+                                <p><img src="assets/images/icon/person-2.svg" alt=""> 36 People</p>
+                                <p><img src="assets/images/icon/location.svg" alt=""> New-York, USA</p>
+                                <div class="apply-btn">
+                                    <a href="company-details.html" tabindex="-1"><span><img src="assets/images/icon/apply-ellipse.svg" alt=""></span>View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 d-flex justify-content-center">
+                    <div class="explore-btn">
+                        <a href="job-listing2.html">View All Recruiters <span><img src="assets/images/icon/explore-elliose.svg" alt=""></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> {% endcomment %}
+    <!-- ========== Home2 Top Recruiters area end============= -->
+    <!-- ========== Home2 Top Recent Article  area end============= -->
+    {% comment %} <div class="home4-recent-article-area">
+        <div class="container">
+            <div class="row mb-60">
+                <div class="col-12 d-flex flex-wrap align-items-end justify-content-md-between justify-content-start gap-3">
+                    <div class="section-title1">
+                        <h2>Our Recent <span>Article</span></h2>
+                        <p>To much valuable feed from our trusted users in world-wide. </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center g-lg-4 gy-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="home4-recent-article-wrap">
+                        <div class="recent-article-img">
+                            <img class="img-fluid" src="assets/images/blog/log-img-41.png" alt="">
+                        </div>
+                        <div class="recent-article-content">
+                            <div class="recent-article-meta">
+                                <div class="date">
+                                    <a class="primry-btn-2" href="blog-grid.html">05 January, 2023</a>
+                                </div>
+                                <div class="author">
+                                    <a href="blog-grid.html"><img src="assets/images/icon/user-2.svg" alt="">Mr. Rakhab</a>
+                                </div>
+                            </div>
+                            <h4><a href="blog-details.html">To Be Continue Redesign & Build Up Your Career Opportunity. </a></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="home4-recent-article-wrap">
+                        <div class="recent-article-img">
+                            <img class="img-fluid" src="assets/images/blog/log-img-42.png" alt="">
+                        </div>
+                        <div class="recent-article-content">
+                            <div class="recent-article-meta">
+                                <div class="date">
+                                    <a class="primry-btn-2" href="blog-grid.html">05 March, 2023</a>
+                                </div>
+                                <div class="author">
+                                    <a href="blog-grid.html"><img src="assets/images/icon/user-2.svg" alt="">Mr. Rakhab</a>
+                                </div>
+                            </div>
+                            <h4><a href="blog-details.html">To Make Your Smartness & Speak To Smartly In Interviewing.</a></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="home4-recent-article-wrap">
+                        <div class="recent-article-img">
+                            <img class="img-fluid" src="assets/images/blog/log-img-43.png" alt="">
+                        </div>
+                        <div class="recent-article-content">
+                            <div class="recent-article-meta">
+                                <div class="date">
+                                    <a class="primry-btn-2" href="blog-grid.html">07 January,2023</a>
+                                </div>
+                                <div class="author">
+                                    <a href="blog-grid.html"><img src="assets/images/icon/user-2.svg" alt="">Mr. Rakhab</a>
+                                </div>
+                            </div>
+                            <h4><a href="blog-details.html">How To Improve Your Skills & Speak Fluently Any Job Viva.</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> {% endcomment %}
+    <!-- ========== Home2 Top Recent Article  area end============= -->
+
+
+
+{% endblock %}
+
+
+    <!-- ========== Home1 Footer area Start============= -->
+    <footer class="footer1">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-3 col-md-4 col-sm-6 mb--50 d-flex justify-content-sm-start justify-content-center">
+                    <div class="footer-widget">
+                        <div class="widget-title">
+                            <h5>About Company</h5>
+                        </div>
+                        <div class="menu-container">
+                            <ul>
+                                <li><a href="#">Contact Us <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Terms & Condition <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Privacy & Policy <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Candidate Listing <i class='bx bx-up-arrow-alt'></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb--50 d-flex justify-content-md-center justify-content-sm-end justify-content-center">
+                    <div class="footer-widget">
+                        <div class="widget-title">
+                            <h5>For Candidate’s</h5>
+                        </div>
+                        <div class="menu-container">
+                            <ul>
+                                <li><a href="#">Create Resume <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Browse Categories <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Save Jobs List <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Browse Jobs <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="#">Candidate Dashboard <i class='bx bx-up-arrow-alt'></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 mb--50 d-flex justify-content-lg-center justify-content-md-end justify-content-sm-start justify-content-center">
+                    <div class="footer-widget">
+                        <div class="widget-title">
+                            <h5>For Employer’s</h5>
+                        </div>
+                        <div class="menu-container">
+                            <ul>
+                                <li><a href="">Post A Job <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="">Browse Candidates <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="">Job Packages <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="">Jobs Featured <i class='bx bx-up-arrow-alt'></i></a></li>
+                                <li><a href="">Employer Dashboard <i class='bx bx-up-arrow-alt'></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-sm-6 d-flex justify-content-lg-end justify-content-md-center justify-content-sm-end justify-content-center">
+                    <div class="footer-widget four">
+                        <div class="widget-title">
+                            <h5>Download App</h5>
+                        </div>
+                        <div class="app-list">
+                            <ul>
+                                <li>
+                                    <a href=""><img src="{% static 'assets/images/icon/apple-app.svg' %}" alt=""></a>
+                                </li>
+                                <li>
+                                    <a href=""><img src="{% static 'assets/images/icon/google-play.svg' %}" alt=""></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-btm">
+                <div class="footer-logo">
+                    <img src="assets/images/footer-logo.svg" alt="">
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 d-flex justify-content-lg-start justify-content-center">
+                        <div class="support">
+                            <div class="icon">
+                                <img src="{% static 'assets/images/icon/footer-support-icon.svg' %}" alt="">
+                            </div>
+                            <div class="content">
+                                <h5>Support Line:</h5>
+                                <a href="">+099-035 7398 3465</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+                        <div class="footer-btm-menu">
+                            <ul>
+                                <li><a href="">Privacy Policy</a></li>
+                                <li><a href="">Terms of Services</a></li>
+                                {% comment %} <li><a href="https://www.google.com/maps/place/Egens+Lab/@23.8340712,90.3634979,17z/data=!3m1!4b1!4m5!3m4!1s0x3755c14c8682a473:0xa6c74743d52adb88!8m2!3d23.8340663!4d90.3656866">Our Sitemap</a></li> {% endcomment %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row border-top align-items-center">
+                    <div class="col-lg-6 d-flex  justify-content-lg-start justify-content-center">
+                        <div class="copyright-area">
+                            <p>©Copyright 2023 <a href="">JOBES</a> | Design By <a href="https://www.egenslab.com/">Egenslab</a></p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex justify-content-lg-end justify-content-center">
+                        <div class="social-area">
+                            <h6>Follow JOBES:</h6>
+                            <ul>
+                                {% comment %} <li><a href="https://www.facebook.com/"><i class="bx bxl-facebook"></i></a></li>
+                                <li><a href="https://twitter.com/"><i class="bx bxl-twitter"></i></a></li>
+                                <li><a href="https://www.linkedin.com/"><i class="bx bxl-linkedin"></i></a></li>
+                                <li><a href="https://www.instagram.com/"><i class="bx bxl-instagram"></i></a></li> {% endcomment %}
+    
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ========== Home1 Footer area end============= -->
+
+  
+    <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-ui.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static  'assets/js/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.js' %}"></script>
+    <script src="{% static 'assets/js/summernote.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.nice-select.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.fancybox.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.js' %}"></script>
+    <script src="{% static 'assets/js/summernote.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/counterup.js' %}"></script>
+    <script src="{% static 'assets/js/select2.min.js' %}"></script>
+    <script src="{% static 'assets/js/viewport.jquery.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.nice-number.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+
+  {% if msg %}
+  <script>
+    alert("{{ msg }}");
+  </script>
+  {% endif %}
+
+  {% if messages %}
+  {% for message in messages %}
+  <script>
+    alert("{{ message }}");
+  </script>
+  {% endfor %}
+  {% endif %}
+    
+</body>
+
+<!-- Mirrored from demo-egenslab.b-cdn.net/html/jobes/preview/index4.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Feb 2025 04:34:14 GMT -->
+</html>

@@ -1,0 +1,117 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+    /* Fix long text overflow */
+    .job-details-content p,
+    .job-details-content li {
+        white-space: normal;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+    }
+
+    .job-text {
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    .job-text span {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    /* Center apply button */
+    .apply-btn {
+        margin-top: 40px;
+        text-align: center;
+    }
+</style>
+
+<div class="job-details-pages pt-120 mb-120">
+    <div class="container">
+        <div class="row g-lg-4 gy-5">
+
+            <!-- MAIN CONTENT -->
+            <div class="col-lg-8 mx-auto">
+                <div class="job-details-content">
+
+                    <!-- JOB HEADER -->
+                    <div class="job-list-content">
+                        <div class="company-area">
+                            <div class="logo">
+                                <img src="/static/media/{{ job.image }}" alt="">
+                            </div>
+
+                            <div class="company-details">
+                                <div class="name-location">
+                                    <h5>{{ job.jobTitle }}</h5>
+                                    <p>{{ job.company.name }}</p>
+                                    <p>{{ job.jobcategory }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- JOB META -->
+                        <div class="job-discription">
+                            <ul class="one">
+                                <li>
+                                    <img src="/static/assets/images/icon/map-2.svg" alt="">
+                                    <p><span class="title">Location:</span> {{ job.location }}</p>
+                                </li>
+                                <li>
+                                    <img src="/static/assets/images/icon/category-2.svg" alt="">
+                                    <p><span class="title">Category:</span> {{ job.jobcategory }}</p>
+                                </li>
+                            </ul>
+
+                            <ul>
+                                <li>
+                                    <img src="/static/assets/images/icon/company-2.svg" alt="">
+                                    <p><span class="title">Job Type:</span> Internship</p>
+                                </li>
+                                <li>
+                                    <img src="/static/assets/images/icon/salary-2.svg" alt="">
+                                    <p><span class="title">Salary:</span> {{ job.salary }}</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- JOB DESCRIPTION -->
+                    <p class="job-text">
+                        <span>Job Description:</span>
+                        {{ job.jobdesc }}
+                    </p>
+
+               
+
+                    <!-- EDUCATION -->
+                    <h6 class="mt-4">Educational Requirements:</h6>
+                    <ul>
+                        <li>{{ job.qualification }}</li>
+                    </ul>
+
+                    <!-- EXPERIENCE -->
+                    <h6 class="mt-3">Vacancies:</h6>
+                    <ul>
+                        <li>{{ job.vacancy }}</li>
+                    </ul>
+
+                    <!-- APPLY BUTTON BELOW -->
+                    <div class="apply-btn">
+                        <a href="/studentapplyjob?id={{ job.id }}" class="btn btn-primary btn-lg">
+                            Apply Now
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

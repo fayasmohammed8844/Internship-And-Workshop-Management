@@ -1,0 +1,80 @@
+{% extends "companyHome.html" %}
+{% block content %}
+
+<style>
+    /* Force table to stay within container width */
+    .job-table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    /* Wrap long description text */
+    .description-cell {
+        white-space: normal;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-height: 120px;
+        overflow-y: auto;
+        text-align: left;
+    }
+
+    /* Vertical alignment */
+    .job-table th,
+    .job-table td {
+        vertical-align: top;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">View Posted Vaccancies</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped job-table">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th style="width: 12%;">Job Title</th>
+                    <th style="width: 10%;">Category</th>
+                    <th style="width: 30%;">Description</th>
+                    <th style="width: 10%;">Location</th>
+                    <th style="width: 10%;">Salary</th>
+                    <th style="width: 8%;">Vacancy</th>
+                    <th style="width: 10%;">Deadline</th>
+                    <th style="width: 10%;">Applications</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ job.jobTitle }}</td>
+                    <td>{{ job.jobcategory }}</td>
+
+                    <!-- FIXED DESCRIPTION CELL -->
+                    <td class="description-cell">
+                        {{ job.jobdesc }}
+                    </td>
+
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.salary }}</td>
+                    <td>{{ job.vacancy }}</td>
+                    <td>{{ job.deadline }}</td>
+                    <td>
+                        <a href="/companyviewApplications?id={{ job.id }}"
+                           class="btn btn-info btn-sm w-100">
+                           View
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-danger fw-bold text-center">
+                        No jobs added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

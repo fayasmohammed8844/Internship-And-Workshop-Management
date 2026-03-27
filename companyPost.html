@@ -1,0 +1,262 @@
+{% extends "companyHome.html" %}
+{% block content %}
+
+<div class="job-post-area pt-120 mb-120">
+<div class="container">
+<div class="row">
+<div class="col-lg-12">
+
+<!-- Heading -->
+<div class="row mb-4">
+<div class="col-lg-12 text-center">
+<h2 class="fw-bold">Post New Internship</h2>
+<p>Create internship opportunities for students</p>
+</div>
+</div>
+
+<div class="form-wrapper">
+<form method="POST" action="" enctype="multipart/form-data">
+{% csrf_token %}
+
+<div class="row">
+
+<!-- ================= BASIC INFO ================= -->
+<div class="col-lg-12">
+<div class="section-title2">
+<h5>Basic Information</h5>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Internship Title*</label>
+<div class="input-area">
+<input type="text" name="jobTitle" placeholder="UI/UX Intern" required>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Category*</label>
+<div class="input-area">
+<select name="jobCategory" required>
+<option value="">Select Category</option>
+<option>Web Development</option>
+<option>Data Science</option>
+<option>Artificial Intelligence</option>
+<option>UI/UX Design</option>
+<option>Cyber Security</option>
+<option>Cloud Computing</option>
+<option>Digital Marketing</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Internship Type*</label>
+<div class="input-area">
+<select name="internshipType" required>
+<option>Remote</option>
+<option>On-site</option>
+<option>Hybrid</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Location*</label>
+<div class="input-area">
+<input type="text" name="location" placeholder="Kochi" required>
+</div>
+</div>
+</div>
+
+<!-- ================= INTERNSHIP DETAILS ================= -->
+
+<div class="col-lg-12 mt-4">
+<div class="section-title2">
+<h5>Internship Details</h5>
+</div>
+</div>
+
+<div class="col-md-6">
+
+<label>Number of Openings*</label>
+<div class="input-area">
+<input type="number" name="vacancy" placeholder="5" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<label>Duration*</label>
+<div class="input-area">
+<select name="duration">
+<option>1 Month</option>
+<option>2 Months</option>
+<option>3 Months</option>
+<option>6 Months</option>
+</select>
+</div>  
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Start Date*</label>
+<div class="input-area">
+<input type="date" name="startDate" required>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Application Deadline*</label>
+<div class="input-area">
+<input type="date" name="deadline" required>
+</div>
+</div>
+</div>
+
+<!-- ================= STIPEND ================= -->
+
+<div class="col-lg-12 mt-4">
+<div class="section-title2">
+<h5>Stipend Details</h5>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Stipend Type*</label>
+<div class="input-area">
+<select name="stipendType">
+<option>Paid</option>
+<option>Unpaid</option>
+<option>Performance Based</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Stipend Amount</label>
+<div class="input-area">
+<input type="text" name="salary" placeholder="₹5000 - ₹15000">
+</div>
+</div>
+</div>
+
+<!-- ================= SKILLS ================= -->
+
+<div class="col-lg-12 mt-4">
+<div class="section-title2">
+<h5>Skills Required</h5>
+</div>
+</div>
+
+<div class="col-md-12">
+<div class="form-inner mb-25">
+<input type="text" name="skills" placeholder="HTML, CSS, JavaScript, React, Python">
+<small>Separate skills with commas</small>
+</div>
+</div>
+
+<!-- ================= QUALIFICATION ================= -->
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Qualification*</label>
+<div class="input-area">
+<select name="qualification">
+<option>Any Graduate</option>
+<option>BCA</option>
+<option>B.Tech</option>
+<option>MCA</option>
+<option>MBA</option>
+</select>
+</div>
+</div>
+</div>
+
+<!-- ================= PERKS ================= -->
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Perks</label>
+<div class="input-area">
+
+<label><input type="checkbox" name="perks" value="Certificate"> Certificate </label><br>
+<label><input type="checkbox" name="perks" value="Letter of Recommendation"> Letter of Recommendation </label><br>
+<label><input type="checkbox" name="perks" value="Flexible Hours"> Flexible Hours </label><br>
+<label><input type="checkbox" name="perks" value="Job Offer"> Job Offer </label>
+
+</div>
+</div>
+</div>
+
+<!-- ================= IMAGE ================= -->
+
+<div class="col-lg-12 mt-4">
+<div class="section-title2">
+<h5>Internship Media</h5>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="form-inner mb-25">
+<label>Upload Internship Image*</label>
+<input type="file" name="image" id="imageUpload" required>
+</div>
+</div>
+
+<div class="col-md-6">
+<img id="preview" style="max-width:200px; display:none;">
+</div>
+
+<!-- ================= DESCRIPTION ================= -->
+
+<div class="col-md-12">
+<div class="form-inner mb-30">
+<label>Internship Description*</label>
+<textarea name="jobdesc" placeholder="Describe responsibilities, learning outcomes, and expectations..." rows="6" required></textarea>
+</div>
+</div>
+
+<!-- ================= SUBMIT ================= -->
+
+<div class="col-md-12 text-center">
+<div class="form-inner">
+<button class="primry-btn-2 lg-btn" type="submit">
+Post Internship
+</button>
+</div>
+</div>
+
+</div>
+</form>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Image Preview Script -->
+<script>
+document.getElementById("imageUpload").onchange = function(evt){
+const [file] = this.files
+if(file){
+let preview = document.getElementById("preview")
+preview.src = URL.createObjectURL(file)
+preview.style.display = "block"
+}
+}
+</script>
+
+{% endblock %}

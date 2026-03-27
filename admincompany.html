@@ -1,0 +1,81 @@
+{% extends "adminHome.html" %}
+{% block content %}
+
+
+<div class="our-team ptb-100">
+    <div class="container">
+        <!-- Section Title -->
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="section-title text-center">
+                    <h2>Registered Organizations</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Grid -->
+        <div class="row justify-content-center">
+            {% for i in data %}
+            <div class="col-md-6 col-lg-4 col-sm-12 mb-4">
+                <div class="card company-card shadow-lg border-0 text-center">
+                    <!-- User Image -->
+                    <a href="/static/media/{{ i.proof }}" target="_blank">
+    <div class="overflow-hidden" style="height: 200px;">
+        <img src="/static/media/{{ i.proof }}"
+             class="img-fluid w-100"
+             alt="{{ i.name }}">
+    </div>
+</a>
+
+
+                    <div class="card-body">
+                        <h5 class="card-title"><strong>Name:</strong> {{ i.name }}</h5>
+                        <h6 class="text-muted"><strong>Email:</strong>{{ i.email }}</h6>
+                        <p class="text-muted mb-1"><strong>Phone:</strong> {{ i.phone }}</p>
+                        <p class="text-muted mb-1"><strong>Address:</strong> {{ i.address }}</p>
+                        <p>Registered on: {{i.reg_date}}</p>
+
+                        <div class="member-follow mt-3">
+                            {% if i.user.is_active == 1 %}
+                                <a href="adm_app_company?status=inactive&id={{ i.user.id }}" class="btn btn-danger btn-sm">Make inactive</a>
+                            {% else %}
+                                <a href="adm_app_company?status=active&id={{ i.user.id }}" class="btn btn-success btn-sm">Make Active</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS -->
+<style>
+    .company-card {
+        width: 100%;
+        max-width: 350px; /* Fixed width */
+        height: 500px; /* Fixed height */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .company-image {
+        width: 100%;
+        height: 250px; /* Fixed image height */
+        object-fit: cover; /* Ensures image maintains aspect ratio */
+    }
+
+    .card-body {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+    }
+</style>
+
+{% endblock %}

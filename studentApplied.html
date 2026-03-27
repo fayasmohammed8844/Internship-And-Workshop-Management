@@ -1,0 +1,87 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+    /* Prevent table overflow */
+    table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    /* Wrap long text inside table cells */
+    td {
+        white-space: normal !important;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        vertical-align: top;
+    }
+
+    /* Limit description column width */
+    .desc-col {
+        max-width: 300px;
+    }
+</style>
+
+<br><br><br>
+
+<div class="container mt-5">
+    <h2 class="text-center">Applied Internships</h2>
+
+    <br>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Job Title</th>
+                    <th class="desc-col">Job Description</th>
+                    <th>Company</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.jobId.jobTitle }}</td>
+
+                    <!-- DESCRIPTION FIXED -->
+                    <td class="desc-col">
+                        {{ application.jobId.jobdesc }}
+                    </td>
+
+                    <td>{{ application.jobId.company.name }}</td>
+                    <td>{{ application.applyDate }}</td>
+
+                    <td class="text-center">
+                        {% if application.status == "Interview Scheduled" %}
+                            <span class="badge bg-warning">
+                                Interview on {{ application.interview_date }}
+                            </span>
+                        {% elif application.status == "Selected" %}
+                            <span class="badge bg-success">Selected</span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ application.status }}
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-danger fw-bold text-center">
+                        No applications yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br><br><br>
+
+{% endblock %}

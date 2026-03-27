@@ -1,0 +1,63 @@
+{% extends "index.html" %}
+{% block content %}
+<!DOCTYPE html>
+    <html lang="en">
+<body>
+    <div class="login-area pt-120 mb-120">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                     <div class="form-wrapper">
+                        <div class="form-title">
+                            <h3>Log In Here!</h3>
+                            <span></span>
+                        </div>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-inner mb-25">
+                                        <label for="email">Email*</label> 
+                                        <div class="input-area">
+                                            <img src="assets/images/icon/email-2.svg" alt="">
+                                            <input type="text" id="email" name="email" placeholder="Email" required/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-inner">
+                                        <label for="email">Password*</label> 
+                                        <input type="password" name="password" id="password" placeholder="Password" required/>
+                                        <i class="bi bi-eye-slash" id="togglePassword"></i>
+                                    </div>
+                                
+                             <br>
+                                <div class="col-lg-12">
+                                    <div class="form-inner">
+                                        <button class="primry-btn-2" type="submit">LogIn</button>
+                                    </div>
+                                </div></div>
+                                <div class="col-lg-12 text-center mt-4">
+                                    <p class="mb-3">Don’t have an account?</p>
+                                    <div class="d-flex justify-content-center gap-3">
+                                        <a href="{% url 'companyRegister' %}" class="btn btn-primary px-4 py-2">Company Sign Up</a>
+                                        <a href="{% url 'studentRegister' %}" class="btn btn-secondary px-4 py-2">Student Sign Up</a>
+                                    </div>
+                                </div>
+                                
+                                {% comment %} <h6>Don’t have an account? <a href="jobseekerRegister">Jobseeker Sign Up</a>
+                                    </h6><a href="companyRegister"> Company Sign Up</a> {% endcomment %}
+                            </div>
+                        </form>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+</body>
+
+<!-- Mirrored from demo-egenslab.b-cdn.net/html/jobes/preview/login.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 04 Feb 2025 04:34:44 GMT -->
+</html>
+
+{% endblock  %}

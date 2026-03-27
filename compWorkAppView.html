@@ -1,0 +1,147 @@
+{% extends "companyHome.html" %}
+{% block content %}
+
+<style>
+    .action-form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .attendance-input {
+        width: 80px;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .attendance-value {
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .certificate-img {
+        max-width: 120px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Applications</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Apply Date</th>
+                    <th>Attendance</th>
+                    <th>Certificate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for app in data %}
+                <tr>
+                    <td>{{ app.workshop.title }}</td>
+                    <td>{{ app.student.name }} {{ app.student.lastName }}</td>
+                    <td>{{ app.student.email }}</td>
+                    <td>{{ app.student.phone }}</td>
+                    <td>{{ app.applyDate|date:"d M Y" }}</td>
+
+                    <!-- ATTENDANCE -->
+                    <td>
+                        <span class="attendance-value">
+                            Attendance : {{ app.attendence|default:0 }}
+                        </span>
+
+                        <form method="post" class="action-form attendance-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="app_id" value="{{ app.id }}">
+
+                            <input type="text"
+                                   name="attendance"
+                                   class="form-control form-control-sm attendance-input"
+                                   placeholder="0"
+                                   inputmode="numeric"
+                                   pattern="[0-9]+"
+                                   required>
+
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                Add
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- CERTIFICATE -->
+                    <td>
+                        {% if app.certificate %}
+                            <a href="/static/media/{{ app.certificate }}" target="_blank">
+                                <img src="/static/media/{{ app.certificate }}"
+                                     alt="Certificate"
+                                     class="certificate-img">
+                            </a>
+                        {% else %}
+                            <form method="post"
+                                  enctype="multipart/form-data"
+                                  class="action-form"
+                                  action="/compUploadCertificate">
+                                {% csrf_token %}
+                                <input type="hidden" name="app_id" value="{{ app.id }}">
+
+                                <input type="file"
+                                       name="certificate"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    Upload
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-danger fw-bold text-center">
+                        No applications received yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ✅ NUMBERS-ONLY INPUT + VALIDATION -->
+<script>
+/* Allow only numbers while typing */
+document.querySelectorAll(".attendance-input").forEach(input => {
+    input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+    });
+});
+
+/* Validate on submit */
+document.querySelectorAll(".attendance-form").forEach(form => {
+    form.addEventListener("submit", e => {
+        const input = form.querySelector("input[name='attendance']");
+        const value = Number(input.value);
+
+        if (input.value === "" || isNaN(value) || value < 0) {
+            alert("Please enter a valid numeric attendance value (0 or more)");
+            input.focus();
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+{% endblock %}

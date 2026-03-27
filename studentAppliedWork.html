@@ -1,0 +1,134 @@
+{% extends "studentHome.html" %}
+{% block content %}
+
+<style>
+    table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    th, td {
+        vertical-align: middle !important;
+        text-align: center;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .desc-col {
+        max-width: 280px;
+        text-align: left;
+    }
+
+    .status-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .certificate-img {
+        max-width: 90px;
+        max-height: 90px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        display: block;
+    }
+</style>
+
+<br><br><br>
+
+<div class="container mt-5">
+    <h2 class="text-center">Applied Workshops</h2>
+    <br>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th class="desc-col">Description</th>
+                    <th>Organizer</th>
+                    <th>Fee</th>
+                    <th>Location</th>
+                    <th>Applied Date</th>
+                    <th>Attendance</th>
+                    <th>Status / Certificate</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.workshop.title }}</td>
+                    <td>{{ application.workshop.category }}</td>
+
+                    <td class="desc-col">
+                        {{ application.workshop.description }}
+                    </td>
+
+                    <td>{{ application.workshop.organizer.name }}</td>
+                    <td>₹{{ application.workshop.fee }}</td>
+                    <td>{{ application.workshop.location }}</td>
+                    <td>{{ application.applyDate|date:"d M Y" }}</td>
+
+                    <td>
+                        Attendance : {{ application.attendence|default:0 }}
+                    </td>
+
+                    <td>
+                        <div class="status-cell">
+
+                            {% if application.certificate %}
+                                <a href="/static/media/{{ application.certificate }}" target="_blank">
+                                    <img src="/static/media/{{ application.certificate }}"
+                                         alt="Certificate"
+                                         class="certificate-img">
+                                </a>
+
+                                <button class="btn btn-sm btn-outline-success download-btn"
+                                        data-file="/static/media/{{ application.certificate }}">
+                                    Download
+                                </button>
+                            {% else %}
+                                <span class="badge bg-primary">
+                                    {{ application.status }}
+                                </span>
+                            {% endif %}
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-danger fw-bold text-center">
+                        No workshops applied yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br><br><br>
+
+<!-- ✅ DOWNLOAD SCRIPT -->
+<script>
+document.querySelectorAll(".download-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const fileUrl = btn.getAttribute("data-file");
+
+        const link = document.createElement("a");
+        link.href = fileUrl;
+        link.download = fileUrl.split('/').pop(); // filename
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+});
+</script>
+
+{% endblock %}

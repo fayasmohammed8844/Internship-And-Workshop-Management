@@ -1,0 +1,145 @@
+{% extends "companyHome.html" %}
+{% load static %}
+{% block content %}
+
+<!-- ========== Home Four Category Start============= -->
+    <div class="home4-category-area pt-120 mb-120" id="home4-category">
+        <div class="container">
+            <div class="row mb-60">
+                <div class="col-12 d-flex flex-wrap align-items-end justify-content-md-between justify-content-start gap-3">
+                    <div class="section-title1">
+                       <h2 class="text-center mb-4">View Posted Workshops</h2>
+                        <!-- <p>To choose your trending job dream &amp; to make future bright.</p> -->
+                    </div>
+                </div>
+            </div>
+            <div class="row row-cols-xxl-5 row-cols-xl-4 row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4 cf justify-content-center">
+                {% for app in data %}
+                <div class="col">
+                    <div class="job-category-card2">
+                       <div class="job-content-inner">
+                        <div class="cart-front">
+                            <h5><a href="">{{ app.title }}</a></h5>
+                            <p>{{ app.category }}</p>
+                            <div class="view-btn1">
+                                <a href="">View Applications</a>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="category-img">
+                                <img src="/static/media/{{ app.image }}" alt="">
+                            </div>
+                            <div class="category-content">
+                                <h5><a href="">{{ app.title }}</a></h5>
+                                <p>{{ app.category }}</p>
+                                <div class="view-btn1">
+                                    <a href="compWorkAppView?id={{ app.id }}">View Applications <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                       </div>
+                    </div>
+                </div>
+                {% endfor %}
+               
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Applied Jobs</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Resume</th>
+                    <th>Cover Letter</th>
+                    <th>Apply Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in data %}
+                <tr>
+                    <td>{{ app.jobId.jobTitle }}</td>
+                    <td>{{ app.student.name }} {{ app.student.lastName }}</td>
+                    <td>{{ app.student.email }}</td>
+                    <td>{{ app.student.phone }}</td>
+                    <td>
+                        {% if app.resume %}
+                        <a href="static/media/{{ app.resume }}" class="btn btn-primary btn-sm" target="_blank">View Resume</a>
+                        {% else %}
+                        No Resume
+                        {% endif %}
+                    </td>
+                    <td>{{ app.cover_letter|default:"No Cover Letter" }}</td>
+                    <td>{{ app.applyDate }}</td>
+                    <td>
+                       {% if app.status == 'Applied' %}
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Accepted"
+                               class="btn btn-success btn-sm mb-1 w-100">
+                                Accept
+                            </a>
+                        
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Rejected"
+                               class="btn btn-danger btn-sm w-100">
+                                Reject
+                            </a>
+                        
+                        {% elif app.status == 'Accepted' %}
+                            <form action="" method="post" class="p-2 border rounded bg-light">
+                                {% csrf_token %}
+                            
+                                <div class="mb-2">
+                                    <input type="hidden" name="application_id" value="{{ app.id }}">
+                                    <label class="form-label fw-semibold">Interview Date</label>
+                                    <input type="date" name="date" class="form-control form-control-sm" required>
+                                </div>
+                            
+                                <button type="submit" class="btn btn-primary btn-sm w-100">
+                                    Schedule Interview
+                                </button>
+                            </form>
+                        {% elif app.status == 'Interview Scheduled' %}
+                            <p class="btn btn-warning">Interview Scheduled on {{ app.interview_date }}</p> <br>
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Selected" class="btn btn-success btn-sm">Selected</a>
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Rejected" class="btn btn-danger btn-sm">Rejected</a>
+                        {% elif app.status == 'Selected' %}
+                            <p class="btn btn-success">Selected</p>
+                        {% else %}
+                        <p class="btn btn-info">{{ app.status }}</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-danger fw-bold">No applications received yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+-->

@@ -1,0 +1,59 @@
+{% extends "adminHome.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Applied Jobs</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Resume</th>
+                    <!-- <th>Expected Salary</th> -->
+                    <th>Cover Letter</th>
+                    <th>Apply Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applied_jobs %}
+                <tr>
+                    <td>{{ app.jobId.jobTitle }}</td>
+                    <td>{{ app.student.name }} {{ app.student.lastName }}</td>
+                    <td>{{ app.student.email }}</td>
+                    <td>{{ app.student.phone }}</td>
+                    <td>
+                        {% if app.resume %}
+                        <a href="static/media/{{ app.resume }}" class="btn btn-primary btn-sm" target="_blank">View Resume</a>
+                        {% else %}
+                        No Resume
+                        {% endif %}
+                    </td>
+                    <!-- <td>{{ app.expected_salary }}</td> -->
+                    <td>{{ app.cover_letter|default:"No Cover Letter" }}</td>
+                    <td>{{ app.applyDate }}</td>
+                    <td>
+                       {% if app.status == 'Interview Scheduled' %}
+                            <p class="btn btn-warning">Interview Scheduled on {{ app.interview_date }}</p>
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Selected" class="btn btn-success btn-sm">Selected</a>
+                            <a href="/compupdateApplicationStatus?id={{ app.id }}&status=Rejected" class="btn btn-danger btn-sm">Rejected</a>
+                        {% elif app.status == 'Selected' %}
+                            <p class="btn btn-success">Selected</p>
+                        {% else %}
+                        <p class="btn btn-info">{{ app.status }}</p>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-danger fw-bold">No applications received yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
